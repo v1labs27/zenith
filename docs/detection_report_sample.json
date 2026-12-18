@@ -1,0 +1,2858 @@
+{
+  "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+  "engine": "sqlite",
+  "engine_version": "0.3.0",
+  "total_tables": 9,
+  "total_columns": 120,
+  "columns_with_findings": 59,
+  "review_required_count": 13,
+  "elapsed_seconds": 0.0316,
+  "columns": [
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "account_no",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CARD_NUMBER",
+        "ACCOUNT_NUMBER",
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "CARD_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "CARD_NO": 50,
+        "PHONE_IN": 25
+      },
+      "validation_results": [
+        {
+          "validator_name": "CARD_NO",
+          "checked_count": 50,
+          "valid_count": 0,
+          "invalid_count": 50
+        }
+      ],
+      "evidence_score": 0.55,
+      "safe_explanation": "Column name 'account_no' matches ACCOUNT_NUMBER metadata alias.; Matched 50/50 non-null samples for CARD_NUMBER.; Matched 25/50 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [
+        "CARD_NO: 50/50 samples failed checksum (synthetic or non-standard).",
+        "Multiple competing candidates: CARD_NUMBER, ACCOUNT_NUMBER, PHONE_NUMBER."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "customer_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CUSTOMER_IDENTIFIER"
+      ],
+      "primary_type": "CUSTOMER_IDENTIFIER",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'customer_id' matches CUSTOMER_IDENTIFIER metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "branch_code",
+      "data_type": "VARCHAR(6)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "ifsc",
+      "data_type": "VARCHAR(11)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "acct_type",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "curr_bal",
+      "data_type": "DECIMAL(15,2)",
+      "candidate_types": [
+        "ACCOUNT_BALANCE"
+      ],
+      "primary_type": "ACCOUNT_BALANCE",
+      "detection_methods": [
+        "context"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.75,
+      "safe_explanation": "Numeric column 'curr_bal' in 'accounts' indicates account balance.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "open_dt",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "DOB_ISO": 50
+      },
+      "validation_results": [],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 50/50 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "acct_status",
+      "data_type": "VARCHAR(10)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "nominee_nm",
+      "data_type": "VARCHAR(80)",
+      "candidate_types": [
+        "PERSONAL_NAME"
+      ],
+      "primary_type": "PERSONAL_NAME",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 39,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'nominee_nm' matches PERSONAL_NAME metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "nominee_rel",
+      "data_type": "VARCHAR(20)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 39,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "od_limit_inr",
+      "data_type": "DECIMAL(15,2)",
+      "candidate_types": [
+        "CREDIT_LIMIT"
+      ],
+      "primary_type": "CREDIT_LIMIT",
+      "detection_methods": [
+        "context"
+      ],
+      "sample_count": 50,
+      "non_null_count": 1,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.75,
+      "safe_explanation": "Numeric column 'od_limit_inr' indicates credit/overdraft limit.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "int_rate_pct",
+      "data_type": "DECIMAL(5,2)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "extra_info",
+      "data_type": "TEXT",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 2,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "accounts",
+      "column_name": "last_txn_dt",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 31,
+      "pattern_match_counts": {
+        "DOB_ISO": 31
+      },
+      "validation_results": [],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 31/31 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "branch_code",
+      "data_type": "VARCHAR(6)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "ifsc",
+      "data_type": "VARCHAR(11)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "branch_nm",
+      "data_type": "VARCHAR(80)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "addr",
+      "data_type": "VARCHAR(160)",
+      "candidate_types": [
+        "POSTAL_ADDRESS"
+      ],
+      "primary_type": "POSTAL_ADDRESS",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'addr' matches POSTAL_ADDRESS metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "city",
+      "data_type": "VARCHAR(40)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "state",
+      "data_type": "VARCHAR(40)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "pincode",
+      "data_type": "VARCHAR(6)",
+      "candidate_types": [
+        "POSTAL_ADDRESS"
+      ],
+      "primary_type": "POSTAL_ADDRESS",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'pincode' matches POSTAL_ADDRESS metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "branch_phone",
+      "data_type": "VARCHAR(20)",
+      "candidate_types": [
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "PHONE_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "PHONE_IN": 16
+      },
+      "validation_results": [],
+      "evidence_score": 0.728,
+      "safe_explanation": "Column name 'branch_phone' matches PHONE_NUMBER metadata alias.; Matched 16/50 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "branch_email",
+      "data_type": "VARCHAR(80)",
+      "candidate_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "primary_type": "EMAIL_ADDRESS",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "EMAIL": 50
+      },
+      "validation_results": [],
+      "evidence_score": 1.0,
+      "safe_explanation": "Column name 'branch_email' matches EMAIL_ADDRESS metadata alias.; Matched 50/50 non-null samples for EMAIL_ADDRESS.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "region",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "branches",
+      "column_name": "opened_on",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "DOB_ISO": 50
+      },
+      "validation_results": [],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 50/50 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "CARD_REF",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "CUSTOMER_ID",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CUSTOMER_IDENTIFIER"
+      ],
+      "primary_type": "CUSTOMER_IDENTIFIER",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'CUSTOMER_ID' matches CUSTOMER_IDENTIFIER metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "LINKED_ACCT",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CARD_NUMBER",
+        "ACCOUNT_NUMBER",
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "CARD_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 27,
+      "pattern_match_counts": {
+        "CARD_NO": 27,
+        "PHONE_IN": 10
+      },
+      "validation_results": [
+        {
+          "validator_name": "CARD_NO",
+          "checked_count": 27,
+          "valid_count": 0,
+          "invalid_count": 27
+        }
+      ],
+      "evidence_score": 0.55,
+      "safe_explanation": "Column name 'LINKED_ACCT' matches ACCOUNT_NUMBER metadata alias.; Matched 27/27 non-null samples for CARD_NUMBER.; Matched 10/27 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [
+        "CARD_NO: 27/27 samples failed checksum (synthetic or non-standard).",
+        "Multiple competing candidates: CARD_NUMBER, ACCOUNT_NUMBER, PHONE_NUMBER."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "CARD_NO",
+      "data_type": "VARCHAR(19)",
+      "candidate_types": [
+        "CARD_NUMBER",
+        "AADHAAR_NUMBER",
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "CARD_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "CARD_NO": 50,
+        "AADHAAR": 18,
+        "PHONE_IN": 11
+      },
+      "validation_results": [
+        {
+          "validator_name": "CARD_NO",
+          "checked_count": 50,
+          "valid_count": 50,
+          "invalid_count": 0
+        },
+        {
+          "validator_name": "AADHAAR",
+          "checked_count": 18,
+          "valid_count": 0,
+          "invalid_count": 18
+        }
+      ],
+      "evidence_score": 1.0,
+      "safe_explanation": "Column name 'CARD_NO' matches CARD_NUMBER metadata alias.; Matched 50/50 non-null samples for CARD_NUMBER.; Matched 18/50 non-null samples for AADHAAR_NUMBER.; Matched 11/50 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [
+        "AADHAAR: 18/18 samples failed checksum (synthetic or non-standard)."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "CARD_NETWORK",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "CARD_TYPE",
+      "data_type": "VARCHAR(8)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "CARD_VARIANT",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "NAME_ON_CARD",
+      "data_type": "VARCHAR(26)",
+      "candidate_types": [
+        "PERSONAL_NAME"
+      ],
+      "primary_type": "PERSONAL_NAME",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'NAME_ON_CARD' matches PERSONAL_NAME metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "EXP_MM",
+      "data_type": "INTEGER",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "EXP_YYYY",
+      "data_type": "INTEGER",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "CREDIT_LIMIT",
+      "data_type": "DECIMAL(15,2)",
+      "candidate_types": [
+        "CREDIT_LIMIT"
+      ],
+      "primary_type": "CREDIT_LIMIT",
+      "detection_methods": [
+        "context"
+      ],
+      "sample_count": 50,
+      "non_null_count": 23,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.75,
+      "safe_explanation": "Numeric column 'CREDIT_LIMIT' indicates credit/overdraft limit.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "OUTSTANDING_AMT",
+      "data_type": "DECIMAL(15,2)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 23,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "CARD_STATUS",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "cards",
+      "column_name": "ISSUED_ON",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "DOB_ISO": 50
+      },
+      "validation_results": [],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 50/50 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "customer_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CUSTOMER_IDENTIFIER"
+      ],
+      "primary_type": "CUSTOMER_IDENTIFIER",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'customer_id' matches CUSTOMER_IDENTIFIER metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "cust_nm",
+      "data_type": "VARCHAR(80)",
+      "candidate_types": [
+        "PERSONAL_NAME"
+      ],
+      "primary_type": "PERSONAL_NAME",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'cust_nm' matches PERSONAL_NAME metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "gender",
+      "data_type": "VARCHAR(8)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 48,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "dob_dt",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "DOB_ISO": 50
+      },
+      "validation_results": [],
+      "evidence_score": 1.0,
+      "safe_explanation": "Column name 'dob_dt' matches DATE_OF_BIRTH metadata alias.; Matched 50/50 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "mob_no",
+      "data_type": "VARCHAR(20)",
+      "candidate_types": [
+        "PHONE_NUMBER",
+        "AADHAAR_NUMBER"
+      ],
+      "primary_type": "PHONE_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "PHONE_IN": 36,
+        "AADHAAR": 2
+      },
+      "validation_results": [
+        {
+          "validator_name": "AADHAAR",
+          "checked_count": 2,
+          "valid_count": 0,
+          "invalid_count": 2
+        }
+      ],
+      "evidence_score": 0.888,
+      "safe_explanation": "Column name 'mob_no' matches PHONE_NUMBER metadata alias.; Matched 36/50 non-null samples for PHONE_NUMBER.; Matched 2/50 non-null samples for AADHAAR_NUMBER.",
+      "conflicting_evidence": [
+        "AADHAAR: 2/2 samples failed checksum (synthetic or non-standard)."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "emailid",
+      "data_type": "VARCHAR(80)",
+      "candidate_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "primary_type": "EMAIL_ADDRESS",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 49,
+      "pattern_match_counts": {
+        "EMAIL": 49
+      },
+      "validation_results": [],
+      "evidence_score": 1.0,
+      "safe_explanation": "Column name 'emailid' matches EMAIL_ADDRESS metadata alias.; Matched 49/49 non-null samples for EMAIL_ADDRESS.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "addr_line1",
+      "data_type": "VARCHAR(120)",
+      "candidate_types": [
+        "POSTAL_ADDRESS"
+      ],
+      "primary_type": "POSTAL_ADDRESS",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'addr_line1' matches POSTAL_ADDRESS metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "addr_line2",
+      "data_type": "VARCHAR(120)",
+      "candidate_types": [
+        "POSTAL_ADDRESS"
+      ],
+      "primary_type": "POSTAL_ADDRESS",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 44,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'addr_line2' matches POSTAL_ADDRESS metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "city",
+      "data_type": "VARCHAR(40)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "state",
+      "data_type": "VARCHAR(40)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "pincode",
+      "data_type": "VARCHAR(6)",
+      "candidate_types": [
+        "POSTAL_ADDRESS"
+      ],
+      "primary_type": "POSTAL_ADDRESS",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'pincode' matches POSTAL_ADDRESS metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "pita_nm",
+      "data_type": "VARCHAR(80)",
+      "candidate_types": [
+        "PERSONAL_NAME"
+      ],
+      "primary_type": "PERSONAL_NAME",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 43,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'pita_nm' matches PERSONAL_NAME metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "alt_mob",
+      "data_type": "VARCHAR(20)",
+      "candidate_types": [
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "PHONE_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 2,
+      "pattern_match_counts": {
+        "PHONE_IN": 1
+      },
+      "validation_results": [],
+      "evidence_score": 0.8,
+      "safe_explanation": "Column name 'alt_mob' matches PHONE_NUMBER metadata alias.; Matched 1/2 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "occupation",
+      "data_type": "VARCHAR(40)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "segment",
+      "data_type": "VARCHAR(20)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "risk_cat",
+      "data_type": "VARCHAR(8)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "home_branch",
+      "data_type": "VARCHAR(6)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "customer_since",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "DOB_ISO": 50
+      },
+      "validation_results": [],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 50/50 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "preferred_lang",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 46,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "customers",
+      "column_name": "last_login_ts",
+      "data_type": "TIMESTAMP",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 41,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "customer_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CUSTOMER_IDENTIFIER"
+      ],
+      "primary_type": "CUSTOMER_IDENTIFIER",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'customer_id' matches CUSTOMER_IDENTIFIER metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "ssn",
+      "data_type": "VARCHAR(11)",
+      "candidate_types": [
+        "SSN"
+      ],
+      "primary_type": "SSN",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "SSN": 36
+      },
+      "validation_results": [
+        {
+          "validator_name": "SSN",
+          "checked_count": 36,
+          "valid_count": 36,
+          "invalid_count": 0
+        }
+      ],
+      "evidence_score": 0.888,
+      "safe_explanation": "Column name 'ssn' matches SSN metadata alias.; Matched 36/50 non-null samples for SSN.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "us_addr",
+      "data_type": "VARCHAR(120)",
+      "candidate_types": [
+        "POSTAL_ADDRESS"
+      ],
+      "primary_type": "POSTAL_ADDRESS",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'us_addr' matches POSTAL_ADDRESS metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "us_city",
+      "data_type": "VARCHAR(40)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "us_state",
+      "data_type": "VARCHAR(2)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "us_zip",
+      "data_type": "VARCHAR(10)",
+      "candidate_types": [
+        "POSTAL_ADDRESS"
+      ],
+      "primary_type": "POSTAL_ADDRESS",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'us_zip' matches POSTAL_ADDRESS metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "us_phone",
+      "data_type": "VARCHAR(24)",
+      "candidate_types": [
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "PHONE_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 47,
+      "pattern_match_counts": {
+        "PHONE_US": 47
+      },
+      "validation_results": [],
+      "evidence_score": 1.0,
+      "safe_explanation": "Column name 'us_phone' matches PHONE_NUMBER metadata alias.; Matched 47/47 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "residency_status",
+      "data_type": "VARCHAR(20)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "fatca_flag",
+      "data_type": "VARCHAR(1)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "tax_form",
+      "data_type": "VARCHAR(8)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "tin_country",
+      "data_type": "VARCHAR(2)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "international_customers",
+      "column_name": "fatca_reported_on",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 44,
+      "pattern_match_counts": {
+        "DOB_ISO": 44
+      },
+      "validation_results": [],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 44/44 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "kyc_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "KYC_INFORMATION"
+      ],
+      "primary_type": "KYC_INFORMATION",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'kyc_id' matches KYC_INFORMATION metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "customer_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CUSTOMER_IDENTIFIER"
+      ],
+      "primary_type": "CUSTOMER_IDENTIFIER",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'customer_id' matches CUSTOMER_IDENTIFIER metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "pan_no",
+      "data_type": "VARCHAR(10)",
+      "candidate_types": [
+        "PAN_NUMBER"
+      ],
+      "primary_type": "PAN_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "PAN": 50
+      },
+      "validation_results": [
+        {
+          "validator_name": "PAN",
+          "checked_count": 50,
+          "valid_count": 50,
+          "invalid_count": 0
+        }
+      ],
+      "evidence_score": 1.0,
+      "safe_explanation": "Column name 'pan_no' matches PAN_NUMBER metadata alias.; Matched 50/50 non-null samples for PAN_NUMBER.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "aadhaar_no",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "AADHAAR_NUMBER",
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "AADHAAR_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 46,
+      "pattern_match_counts": {
+        "AADHAAR": 30,
+        "PHONE_IN": 1
+      },
+      "validation_results": [
+        {
+          "validator_name": "AADHAAR",
+          "checked_count": 30,
+          "valid_count": 0,
+          "invalid_count": 30
+        }
+      ],
+      "evidence_score": 0.861,
+      "safe_explanation": "Column name 'aadhaar_no' matches AADHAAR_NUMBER metadata alias.; Matched 30/46 non-null samples for AADHAAR_NUMBER.; Matched 1/46 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [
+        "AADHAAR: 30/30 samples failed checksum (synthetic or non-standard)."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "ovd_type",
+      "data_type": "VARCHAR(30)",
+      "candidate_types": [
+        "KYC_INFORMATION"
+      ],
+      "primary_type": "KYC_INFORMATION",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 48,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'ovd_type' matches KYC_INFORMATION metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "kyc_status",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "kyc_mode",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "verified_on",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 46,
+      "pattern_match_counts": {
+        "DOB_ISO": 46
+      },
+      "validation_results": [],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 46/46 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "verified_by",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 46,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "next_review_dt",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 41,
+      "pattern_match_counts": {
+        "DOB_ISO": 41
+      },
+      "validation_results": [],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 41/41 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "kyc_records",
+      "column_name": "kyc_meta",
+      "data_type": "TEXT",
+      "candidate_types": [
+        "EMBEDDED_PII",
+        "KYC_INFORMATION",
+        "AADHAAR_NUMBER",
+        "PHONE_NUMBER",
+        "EMAIL_ADDRESS",
+        "PAN_NUMBER"
+      ],
+      "primary_type": "EMBEDDED_PII",
+      "detection_methods": [
+        "free_text",
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "AADHAAR": 28,
+        "PHONE_IN": 14,
+        "EMAIL": 4,
+        "PAN": 2
+      },
+      "validation_results": [
+        {
+          "validator_name": "AADHAAR",
+          "checked_count": 14,
+          "valid_count": 0,
+          "invalid_count": 14
+        },
+        {
+          "validator_name": "PAN",
+          "checked_count": 1,
+          "valid_count": 0,
+          "invalid_count": 1
+        }
+      ],
+      "evidence_score": 0.7,
+      "safe_explanation": "Column name 'kyc_meta' matches KYC_INFORMATION metadata alias.; Matched 14/50 non-null samples for AADHAAR_NUMBER.; Matched 7/50 non-null samples for PHONE_NUMBER.; Matched 2/50 non-null samples for EMAIL_ADDRESS.",
+      "conflicting_evidence": [
+        "AADHAAR: 14/14 samples failed checksum (synthetic or non-standard).",
+        "PAN: 1/1 samples failed checksum (synthetic or non-standard).",
+        "Multiple competing candidates: EMBEDDED_PII, KYC_INFORMATION, AADHAAR_NUMBER."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "app_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "customer_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CUSTOMER_IDENTIFIER"
+      ],
+      "primary_type": "CUSTOMER_IDENTIFIER",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'customer_id' matches CUSTOMER_IDENTIFIER metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "loan_type",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "applied_on",
+      "data_type": "DATE",
+      "candidate_types": [
+        "DATE_OF_BIRTH"
+      ],
+      "primary_type": "DATE_OF_BIRTH",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "DOB_ISO": 50
+      },
+      "validation_results": [],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 50/50 non-null samples for DATE_OF_BIRTH.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "amt_requested_inr",
+      "data_type": "DECIMAL(15,2)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "tenure_mths",
+      "data_type": "INTEGER",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "declared_income_inr",
+      "data_type": "DECIMAL(15,2)",
+      "candidate_types": [
+        "INCOME"
+      ],
+      "primary_type": "INCOME",
+      "detection_methods": [
+        "context"
+      ],
+      "sample_count": 50,
+      "non_null_count": 46,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.75,
+      "safe_explanation": "Numeric column 'declared_income_inr' indicates declared income.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "employer_nm",
+      "data_type": "VARCHAR(60)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 26,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "emp_type",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "credit_score",
+      "data_type": "INTEGER",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 49,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "decision",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "sanctioned_amt_inr",
+      "data_type": "DECIMAL(15,2)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 20,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "roi_pct",
+      "data_type": "DECIMAL(5,2)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 20,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "col_7",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "PAN_NUMBER"
+      ],
+      "primary_type": "PAN_NUMBER",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 4,
+      "pattern_match_counts": {
+        "PAN": 4
+      },
+      "validation_results": [
+        {
+          "validator_name": "PAN",
+          "checked_count": 4,
+          "valid_count": 4,
+          "invalid_count": 0
+        }
+      ],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 4/4 non-null samples for PAN_NUMBER.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "loan_applications",
+      "column_name": "remarks",
+      "data_type": "TEXT",
+      "candidate_types": [
+        "EMBEDDED_PII",
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "EMBEDDED_PII",
+      "detection_methods": [
+        "free_text",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 35,
+      "pattern_match_counts": {
+        "PHONE_IN": 8
+      },
+      "validation_results": [],
+      "evidence_score": 0.7,
+      "safe_explanation": "Matched 4/35 non-null samples for PHONE_NUMBER.; Detected 4 embedded PII pattern(s) in free-text column 'remarks'.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "ticket_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "customer_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CUSTOMER_IDENTIFIER"
+      ],
+      "primary_type": "CUSTOMER_IDENTIFIER",
+      "detection_methods": [
+        "metadata"
+      ],
+      "sample_count": 50,
+      "non_null_count": 49,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.45,
+      "safe_explanation": "Column name 'customer_id' matches CUSTOMER_IDENTIFIER metadata alias.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "created_ts",
+      "data_type": "TIMESTAMP",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "channel",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "category",
+      "data_type": "VARCHAR(32)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "priority",
+      "data_type": "VARCHAR(8)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "ticket_text",
+      "data_type": "TEXT",
+      "candidate_types": [
+        "EMBEDDED_PII",
+        "PHONE_NUMBER",
+        "CARD_NUMBER",
+        "AADHAAR_NUMBER",
+        "PAN_NUMBER",
+        "EMAIL_ADDRESS",
+        "SSN"
+      ],
+      "primary_type": "EMBEDDED_PII",
+      "detection_methods": [
+        "free_text",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "CARD_NO": 38,
+        "PHONE_IN": 54,
+        "PAN": 12,
+        "AADHAAR": 18,
+        "SSN": 4,
+        "EMAIL": 9
+      },
+      "validation_results": [
+        {
+          "validator_name": "CARD_NO",
+          "checked_count": 18,
+          "valid_count": 0,
+          "invalid_count": 18
+        },
+        {
+          "validator_name": "PAN",
+          "checked_count": 6,
+          "valid_count": 0,
+          "invalid_count": 6
+        },
+        {
+          "validator_name": "AADHAAR",
+          "checked_count": 9,
+          "valid_count": 0,
+          "invalid_count": 9
+        },
+        {
+          "validator_name": "SSN",
+          "checked_count": 2,
+          "valid_count": 0,
+          "invalid_count": 2
+        }
+      ],
+      "evidence_score": 0.7,
+      "safe_explanation": "Matched 18/50 non-null samples for CARD_NUMBER.; Matched 23/50 non-null samples for PHONE_NUMBER.; Matched 6/50 non-null samples for PAN_NUMBER.; Matched 9/50 non-null samples for AADHAAR_NUMBER.",
+      "conflicting_evidence": [
+        "CARD_NO: 18/18 samples failed checksum (synthetic or non-standard).",
+        "PAN: 6/6 samples failed checksum (synthetic or non-standard).",
+        "AADHAAR: 9/9 samples failed checksum (synthetic or non-standard).",
+        "SSN: 2/2 samples failed checksum (synthetic or non-standard)."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "notes",
+      "data_type": "TEXT",
+      "candidate_types": [
+        "EMBEDDED_PII",
+        "PHONE_NUMBER",
+        "CARD_NUMBER",
+        "AADHAAR_NUMBER",
+        "EMAIL_ADDRESS",
+        "PAN_NUMBER"
+      ],
+      "primary_type": "EMBEDDED_PII",
+      "detection_methods": [
+        "free_text",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 34,
+      "pattern_match_counts": {
+        "CARD_NO": 8,
+        "EMAIL": 4,
+        "PHONE_IN": 21,
+        "AADHAAR": 8,
+        "PHONE_US": 4,
+        "PAN": 2
+      },
+      "validation_results": [
+        {
+          "validator_name": "CARD_NO",
+          "checked_count": 4,
+          "valid_count": 2,
+          "invalid_count": 2
+        },
+        {
+          "validator_name": "AADHAAR",
+          "checked_count": 4,
+          "valid_count": 0,
+          "invalid_count": 4
+        },
+        {
+          "validator_name": "PAN",
+          "checked_count": 1,
+          "valid_count": 0,
+          "invalid_count": 1
+        }
+      ],
+      "evidence_score": 0.7,
+      "safe_explanation": "Matched 4/34 non-null samples for CARD_NUMBER.; Matched 2/34 non-null samples for EMAIL_ADDRESS.; Matched 12/34 non-null samples for PHONE_NUMBER.; Matched 4/34 non-null samples for AADHAAR_NUMBER.",
+      "conflicting_evidence": [
+        "AADHAAR: 4/4 samples failed checksum (synthetic or non-standard).",
+        "PAN: 1/1 samples failed checksum (synthetic or non-standard)."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "status",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "resolved_ts",
+      "data_type": "TIMESTAMP",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "support_tickets",
+      "column_name": "assigned_to",
+      "data_type": "VARCHAR(20)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "txn_id",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CARD_NUMBER",
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "CARD_NUMBER",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "CARD_NO": 50,
+        "PHONE_IN": 18
+      },
+      "validation_results": [
+        {
+          "validator_name": "CARD_NO",
+          "checked_count": 50,
+          "valid_count": 0,
+          "invalid_count": 50
+        }
+      ],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 50/50 non-null samples for CARD_NUMBER.; Matched 18/50 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [
+        "CARD_NO: 50/50 samples failed checksum (synthetic or non-standard)."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "account_no",
+      "data_type": "VARCHAR(16)",
+      "candidate_types": [
+        "CARD_NUMBER",
+        "ACCOUNT_NUMBER",
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "CARD_NUMBER",
+      "detection_methods": [
+        "metadata",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "CARD_NO": 50,
+        "PHONE_IN": 20
+      },
+      "validation_results": [
+        {
+          "validator_name": "CARD_NO",
+          "checked_count": 50,
+          "valid_count": 0,
+          "invalid_count": 50
+        }
+      ],
+      "evidence_score": 0.55,
+      "safe_explanation": "Column name 'account_no' matches ACCOUNT_NUMBER metadata alias.; Matched 50/50 non-null samples for CARD_NUMBER.; Matched 20/50 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [
+        "CARD_NO: 50/50 samples failed checksum (synthetic or non-standard).",
+        "Multiple competing candidates: CARD_NUMBER, ACCOUNT_NUMBER, PHONE_NUMBER."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "txn_ts",
+      "data_type": "TIMESTAMP",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "amount_inr",
+      "data_type": "DECIMAL(15,2)",
+      "candidate_types": [
+        "TRANSACTION_AMOUNT"
+      ],
+      "primary_type": "TRANSACTION_AMOUNT",
+      "detection_methods": [
+        "context"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.75,
+      "safe_explanation": "Numeric column 'amount_inr' in 'transactions' indicates TRANSACTION_AMOUNT.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "dr_cr",
+      "data_type": "VARCHAR(2)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "channel",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "counterparty",
+      "data_type": "VARCHAR(80)",
+      "candidate_types": [
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "PHONE_NUMBER",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 14,
+      "pattern_match_counts": {
+        "PHONE_IN": 1
+      },
+      "validation_results": [],
+      "evidence_score": 0.179,
+      "safe_explanation": "Matched 1/14 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "narration",
+      "data_type": "TEXT",
+      "candidate_types": [
+        "EMBEDDED_PII",
+        "AADHAAR_NUMBER",
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "EMBEDDED_PII",
+      "detection_methods": [
+        "free_text",
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {
+        "AADHAAR": 20,
+        "PHONE_IN": 21
+      },
+      "validation_results": [
+        {
+          "validator_name": "AADHAAR",
+          "checked_count": 10,
+          "valid_count": 0,
+          "invalid_count": 10
+        }
+      ],
+      "evidence_score": 0.7,
+      "safe_explanation": "Matched 10/50 non-null samples for AADHAAR_NUMBER.; Matched 10/50 non-null samples for PHONE_NUMBER.; Detected 21 embedded PII pattern(s) in free-text column 'narration'.",
+      "conflicting_evidence": [
+        "AADHAAR: 10/10 samples failed checksum (synthetic or non-standard)."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "ref_no",
+      "data_type": "VARCHAR(24)",
+      "candidate_types": [
+        "CARD_NUMBER"
+      ],
+      "primary_type": "CARD_NUMBER",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 2,
+      "pattern_match_counts": {
+        "CARD_NO": 2
+      },
+      "validation_results": [
+        {
+          "validator_name": "CARD_NO",
+          "checked_count": 2,
+          "valid_count": 2,
+          "invalid_count": 0
+        }
+      ],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 2/2 non-null samples for CARD_NUMBER.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "rrn",
+      "data_type": "VARCHAR(12)",
+      "candidate_types": [
+        "AADHAAR_NUMBER",
+        "PHONE_NUMBER"
+      ],
+      "primary_type": "AADHAAR_NUMBER",
+      "detection_methods": [
+        "regex"
+      ],
+      "sample_count": 50,
+      "non_null_count": 12,
+      "pattern_match_counts": {
+        "AADHAAR": 12,
+        "PHONE_IN": 12
+      },
+      "validation_results": [
+        {
+          "validator_name": "AADHAAR",
+          "checked_count": 12,
+          "valid_count": 0,
+          "invalid_count": 12
+        }
+      ],
+      "evidence_score": 0.55,
+      "safe_explanation": "Matched 12/12 non-null samples for AADHAAR_NUMBER.; Matched 12/12 non-null samples for PHONE_NUMBER.",
+      "conflicting_evidence": [
+        "AADHAAR: 12/12 samples failed checksum (synthetic or non-standard).",
+        "Multiple competing candidates: AADHAAR_NUMBER, PHONE_NUMBER."
+      ],
+      "review_required": true,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "bal_after",
+      "data_type": "DECIMAL(15,2)",
+      "candidate_types": [
+        "ACCOUNT_BALANCE"
+      ],
+      "primary_type": "ACCOUNT_BALANCE",
+      "detection_methods": [
+        "context"
+      ],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.75,
+      "safe_explanation": "Numeric column 'bal_after' in 'transactions' indicates account balance.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    },
+    {
+      "database_id": "/Users/bandaruvinay/ZEN_2k26/data/source/B1_Smart_Data_Masking_PII/sql/sqlite/saffron_bank.db",
+      "table_name": "transactions",
+      "column_name": "txn_status",
+      "data_type": "VARCHAR(10)",
+      "candidate_types": [
+        "UNKNOWN"
+      ],
+      "primary_type": "UNKNOWN",
+      "detection_methods": [],
+      "sample_count": 50,
+      "non_null_count": 50,
+      "pattern_match_counts": {},
+      "validation_results": [],
+      "evidence_score": 0.0,
+      "safe_explanation": "No deterministic metadata, regex, or context evidence matched; requires review.",
+      "conflicting_evidence": [],
+      "review_required": false,
+      "engine_version": "0.3.0"
+    }
+  ]
+}

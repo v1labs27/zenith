@@ -1,0 +1,43 @@
+# PRIVORA — Project Progress
+
+- **Phase 00 (Environment & AI-Ready Foundation)**: **COMPLETE**
+  - Apple Silicon macOS verified, `backend/.venv` created with core dependencies, `backend/app/ai/` reserved with dependency-free interfaces, 3/3 Pytest checks passed.
+- **Phase 01 (Official Dataset Intelligence)**: **COMPLETE**
+  - `data/source/B1_Smart_Data_Masking_PII/` inventoried and SHA-256 verified.
+  - `saffron_bank.db` inspected read-only: 9 tables, 129,260 total rows.
+  - Schema, ERD, sensitivity candidates, data quality, compatibility, and architecture documented.
+- **Phase 02 (Database Connectivity & Schema Discovery)**: **COMPLETE**
+  - `DatabaseConfig`, `BaseDatabaseAdapter`, `SQLiteAdapter`, `PostgreSQLAdapter`, `AdapterRegistry`, and `SchemaDiscoveryEngine` implemented.
+  - 9/9 Pytest checks passed (SQLite read-only discovery on `saffron_bank.db` verified; PostgreSQL live integration pending `privora_dev` DB provisioning).
+- **Phase 03 (Automatic Sensitive Data Detection Engine)**: **COMPLETE**
+  - Deterministic `DetectionEngine` (`metadata`, `regex`, `context`, `free_text`, `validators`, `evidence_scorer`, `registry`) implemented.
+  - 13/13 Pytest checks passed; official SQLite scan: 9 tables, 120 columns, 59 findings in 0.0316s.
+- **Phase 04 (Sensitivity Classification Engine & Data Catalog)**: **COMPLETE**
+  - `ClassificationEngine`, `SensitivityCatalog`, and atomic `CatalogRepository` (`data/metadata/privora_catalog.db`) implemented.
+  - 15/15 Pytest checks passed; 9 tables / 120 columns classified in 0.004s.
+- **Phase 05 (RBAC & Policy Engine)**: **COMPLETE**
+  - `Role`, `UserContext`, `PolicyAction`, `PolicyLoader`, `PolicyEngine`, and `config/policy_rules.json` implemented.
+  - 18/18 Pytest checks passed; `Support` and `Analyst` policy demos verified on 120 catalog columns.
+- **Phase 06 (SQL Security Engine & Query Validation)**: **COMPLETE**
+  - `SQLSecurityEngine` (`sqlglot 30.41.0` AST validation, lineage, context analysis, `ValidatedQueryPlan`) implemented.
+  - 21/21 Pytest checks passed.
+- **Phase 07 (Dynamic Masking Engine & Protected Query Execution)**: **COMPLETE**
+  - `DynamicMaskingEngine` (`REDACT`, `PARTIAL`, `HASH`, `ALLOW`) and `ProtectedQueryExecutionService` implemented.
+  - 24/24 Pytest checks passed; live SQLite masked execution verified.
+- **Phase 08 (Persistent Audit & Accountability Engine)**: **COMPLETE**
+  - `AuditEngine`, append-only `AuditRepository` (`data/metadata/privora_audit.db`), `SafeLogger`, and `compute_audit_analytics` implemented and integrated fail-closed into `ProtectedQueryExecutionService`.
+  - 27/27 Pytest checks passed.
+- **Phase 09 (PostgreSQL Provisioning & Cross-Database Verification)**: **COMPLETE**
+  - `privora_dev` (9 tables, 129,260 rows) and least-privilege `privora_readonly` provisioned.
+  - 29/29 Pytest checks passed; full pipeline verified on both SQLite (`0.0385s`) and PostgreSQL (`0.2906s`).
+- **Phase 10 (Clerk Authentication & Secure FastAPI Integration)**: **COMPLETE**
+  - Clerk RS256/JWKS verifier, `RoleAssignmentStore`, and all 11 `/api/v1/*` endpoints verified with live Clerk sessions.
+  - 30/30 Pytest checks passed.
+- **Phase 11 (Neo-Brutalist Next.js Frontend)**: **COMPLETE**
+  - Next.js 15 + TypeScript + Clerk + `privora-theme` implemented across 10 app routes + `/sign-in` & `/sign-up`.
+  - `tsc --noEmit` and `next build` passed (13/13 routes).
+- **Phase 12 (End-to-End Integration & Stabilization)**: **COMPLETE**
+  - 31/31 Pytest checks passed, 15/15 Next.js routes built cleanly, live Clerk Admin & Analyst E2E verified on both `sqlite_saffron` and `postgres_privora`, source integrity unchanged.
+- **Phase 13 (Final Refinement, Security & Acceptance)**: **COMPLETE**
+- **Phase 14 (Production Preparation, Deployment & Submission)**: **PARTIAL (Local Ready; Cloud Deploy BLOCKED on external Render/Vercel/Managed PG credentials)**
+- **Phase 11 (Next.js Frontend)**: **PENDING APPROVAL**

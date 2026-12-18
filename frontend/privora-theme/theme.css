@@ -1,0 +1,106 @@
+/* PRIVORA • NEURO reference-based Neo-Brutalism. Import after existing resets.
+   Scoped to .privora-theme; no global reset, remote fonts, or UI dependencies. */
+.privora-theme {
+  --pv-canvas: #f8f7f0; --pv-paper: #fffefa; --pv-ink: #191919;
+  --pv-muted: #585854; --pv-line: #deddd5; --pv-red: #ff4549;
+  --pv-blue: #575bf5; --pv-yellow: #ffd426; --pv-green: #79dca6;
+  --pv-purple: #b58af3; --pv-orange: #ff9a56; --pv-white: #fff;
+  --pv-border: 2px solid var(--pv-ink); --pv-shadow: 3px 3px 0 var(--pv-ink);
+  --pv-shadow-sm: 2px 2px 0 var(--pv-ink); --pv-radius: 3px;
+  --pv-font: Inter, Arial, Helvetica, sans-serif; --pv-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --pv-space: 8px; --pv-sidebar: 220px; --pv-right: 300px;
+  font: 14px/1.45 var(--pv-font); color: var(--pv-ink); background: var(--pv-canvas);
+  min-height: 100vh; color-scheme: light;
+}
+.privora-theme *, .privora-theme *::before, .privora-theme *::after { box-sizing: border-box; }
+.privora-theme :where(h1,h2,h3,p) { margin: 0; }
+.privora-theme :where(button,input,select,textarea) { font: inherit; color: inherit; }
+.privora-theme :where(button,a,input,select,textarea):focus-visible { outline: 3px solid var(--pv-blue); outline-offset: 4px; }
+.privora-theme :where(a) { color: inherit; }
+.privora-theme .pv-shell { display:grid; grid-template-columns: var(--pv-sidebar) minmax(0,1fr); gap:24px; padding:16px; max-width:1920px; margin:auto; align-items:start; }
+.privora-theme .pv-sidebar { position:sticky; top:16px; display:flex; flex-direction:column; gap:18px; padding:12px; min-height:calc(100vh - 36px); background:var(--pv-canvas); border:var(--pv-border); border-radius:var(--pv-radius); box-shadow:var(--pv-shadow); }
+.privora-theme .pv-brand { display:flex; gap:10px; align-items:center; padding:4px 0 10px; text-decoration:none; }
+.privora-theme .pv-brand-mark, .privora-theme .pv-icon-tile { display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; background:var(--pv-red); border:var(--pv-border); border-radius:2px; box-shadow:var(--pv-shadow-sm); font-weight:900; }
+.privora-theme .pv-brand-name { font-size:21px; line-height:1.1; font-weight:900; letter-spacing:-.7px; }
+.privora-theme .pv-brand-caption { font-size:10px; line-height:1.35; }
+.privora-theme .pv-nav-group { display:grid; gap:5px; }
+.privora-theme .pv-nav-label { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; padding:0 4px 5px; border-bottom:1px solid #aaa9a2; }
+.privora-theme .pv-nav-item { display:flex; gap:10px; align-items:center; min-height:37px; padding:7px 9px; text-decoration:none; font-weight:650; font-size:13px; border:2px solid transparent; border-radius:2px; background:transparent; text-align:left; }
+.privora-theme .pv-nav-item:is([aria-current=page],.is-active) { background:var(--pv-red); border:var(--pv-border); box-shadow:var(--pv-shadow-sm); color:var(--pv-ink); }
+.privora-theme .pv-nav-item:hover:not([aria-current=page],.is-active) { background:#eeede4; }
+.privora-theme .pv-sidebar-footer { margin-top:auto; display:grid; gap:12px; }
+.privora-theme .pv-profile { display:flex; align-items:center; gap:10px; background:var(--pv-green); border:var(--pv-border); box-shadow:var(--pv-shadow-sm); padding:10px; font-size:12px; }
+.privora-theme .pv-avatar { border:var(--pv-border); background:var(--pv-paper); border-radius:50%; width:35px; height:35px; display:grid; place-items:center; flex-shrink:0; font-weight:900; }
+.privora-theme .pv-main { min-width:0; display:grid; gap:18px; }
+.privora-theme .pv-topbar { display:flex; align-items:center; gap:14px; min-width:0; }
+.privora-theme .pv-topbar .pv-search { flex:1; min-width:0; }
+.privora-theme .pv-search { display:flex; align-items:center; gap:10px; }
+.privora-theme .pv-title { font-size:30px; font-weight:900; letter-spacing:-1px; line-height:1.1; }
+.privora-theme .pv-subtitle { font-size:13px; color:var(--pv-muted); margin-top:4px; }
+.privora-theme .pv-panel, .privora-theme .pv-metric { background:var(--pv-paper); border:var(--pv-border); border-radius:var(--pv-radius); box-shadow:var(--pv-shadow); min-width:0; }
+.privora-theme .pv-panel { padding:14px; }
+.privora-theme .pv-panel-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+.privora-theme .pv-panel-title { font-size:15px; font-weight:800; letter-spacing:-.25px; }
+.privora-theme .pv-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.privora-theme .pv-metric { padding:14px; display:flex; gap:12px; align-items:flex-start; min-height:106px; }
+.privora-theme .pv-metric-label { font-weight:750; font-size:12px; }
+.privora-theme .pv-metric-value { font-size:28px; line-height:1.16; letter-spacing:-.8px; font-weight:900; font-variant-numeric:tabular-nums; margin:4px 0; overflow-wrap:anywhere; }
+.privora-theme .pv-metric-note { font-size:11px; color:var(--pv-muted); }
+.privora-theme .pv-tone-red { background:var(--pv-red); } .privora-theme .pv-tone-blue { background:var(--pv-blue); }
+.privora-theme .pv-tone-yellow { background:var(--pv-yellow); } .privora-theme .pv-tone-green { background:var(--pv-green); }
+.privora-theme .pv-tone-purple { background:var(--pv-purple); } .privora-theme .pv-tone-orange { background:var(--pv-orange); }
+.privora-theme .pv-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:40px; padding:8px 13px; border:var(--pv-border); border-radius:2px; background:var(--pv-paper); box-shadow:var(--pv-shadow-sm); font-weight:750; text-decoration:none; cursor:pointer; transition:transform 120ms ease,box-shadow 120ms ease; }
+.privora-theme .pv-btn:hover:not(:disabled) { transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--pv-ink); }
+.privora-theme .pv-btn:active:not(:disabled) { transform:translate(2px,2px); box-shadow:none; }
+.privora-theme .pv-btn:disabled { opacity:.55; cursor:not-allowed; }
+.privora-theme .pv-btn-primary { background:var(--pv-blue); color:var(--pv-ink); }
+.privora-theme .pv-btn-danger { background:var(--pv-red); }
+.privora-theme .pv-btn-icon { width:40px; padding:8px; flex-shrink:0; }
+.privora-theme .pv-input, .privora-theme .pv-select, .privora-theme .pv-textarea { border:var(--pv-border); border-radius:2px; background:var(--pv-paper); padding:9px 11px; min-height:40px; min-width:0; }
+.privora-theme .pv-search input { flex:1; width:100%; box-shadow:var(--pv-shadow-sm); }
+.privora-theme .pv-label { display:block; font-weight:750; margin-bottom:5px; font-size:12px; }
+.privora-theme .pv-workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,var(--pv-right)); gap:16px; align-items:start; }
+.privora-theme .pv-stack { display:grid; gap:16px; min-width:0; }
+.privora-theme .pv-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px; }
+.privora-theme .pv-toolbar :is(.pv-input,.pv-select,.pv-btn) { font-size:12px; min-height:32px; padding:5px 8px; }
+.privora-theme .pv-toolbar .pv-input { flex:1; min-width:120px; }
+.privora-theme .pv-table-wrap { overflow-x:auto; max-width:100%; }
+.privora-theme .pv-table { border-collapse:collapse; width:100%; text-align:left; font-size:12px; }
+.privora-theme .pv-table th { font-weight:800; white-space:nowrap; border-bottom:1px solid var(--pv-line); padding:9px 8px; }
+.privora-theme .pv-table td { border-bottom:1px solid var(--pv-line); padding:11px 8px; vertical-align:middle; }
+.privora-theme .pv-table tr:last-child td { border-bottom:0; }
+.privora-theme .pv-table tbody tr:hover { background:#f1f0e9; }
+.privora-theme .pv-code { font-family:var(--pv-mono); font-size:12px; overflow-wrap:anywhere; }
+.privora-theme .pv-badge { display:inline-flex; align-items:center; padding:3px 7px; font-size:10px; line-height:1.3; font-weight:750; border:1px solid transparent; border-radius:2px; white-space:nowrap; background:#e9e8e0; color:#363632; }
+.privora-theme .pv-badge-success { background:#d9f5e3; color:#155633; }
+.privora-theme .pv-badge-danger { background:#ffe0e0; color:#941b24; }
+.privora-theme .pv-badge-info { background:#e2e4ff; color:#292f9a; }
+.privora-theme .pv-badge-warning { background:#fff0b6; color:#704e00; }
+.privora-theme .pv-badge-purple { background:#eee2fb; color:#5b318d; }
+.privora-theme .pv-row { display:flex; align-items:center; gap:10px; }
+.privora-theme .pv-row-between { justify-content:space-between; }
+.privora-theme .pv-list { display:grid; gap:0; }
+.privora-theme .pv-list-item { display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--pv-line); }
+.privora-theme .pv-list-item:last-child { border-bottom:0; }
+.privora-theme .pv-dot { width:9px; height:9px; border-radius:50%; background:var(--pv-blue); margin-top:5px; flex:none; }
+.privora-theme .pv-muted { color:var(--pv-muted); font-size:12px; }
+.privora-theme .pv-small { font-size:11px; }
+.privora-theme .pv-progress { height:7px; background:#e5e4dd; border-radius:2px; overflow:hidden; min-width:56px; }
+.privora-theme .pv-progress > span { display:block; height:100%; background:var(--pv-blue); }
+.privora-theme .pv-chart { display:block; width:100%; height:auto; max-height:220px; }
+.privora-theme .pv-chart text { font-family:var(--pv-font); fill:var(--pv-muted); font-size:10px; }
+.privora-theme .pv-empty { padding:24px 12px; text-align:center; color:var(--pv-muted); border:1px dashed #9a9990; }
+.privora-theme .pv-alert { padding:12px; border:var(--pv-border); box-shadow:var(--pv-shadow-sm); background:#fff0b6; }
+.privora-theme .pv-alert-error { background:#ffe0e0; }
+.privora-theme .pv-editor { width:100%; min-height:160px; resize:vertical; font-family:var(--pv-mono); line-height:1.6; }
+.privora-theme .pv-auth-layout { display:grid; place-items:center; min-height:100vh; padding:24px; }
+.privora-theme .pv-auth-card { width:min(100%,460px); }
+.privora-theme .pv-dialog { background:var(--pv-paper); border:var(--pv-border); border-radius:var(--pv-radius); box-shadow:5px 5px 0 var(--pv-ink); padding:20px; max-width:calc(100vw - 32px); }
+.privora-theme .pv-dialog::backdrop { background:#19191966; }
+.privora-theme .pv-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.privora-theme .pv-icon { width:19px; height:19px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+@media(max-width:1250px){ .privora-theme { --pv-sidebar:190px; --pv-right:255px; } .privora-theme .pv-shell { gap:18px; } .privora-theme .pv-metric { padding:11px; gap:9px; } .privora-theme .pv-metric-value { font-size:24px; } .privora-theme .pv-icon-tile { width:36px;height:36px; } }
+@media(max-width:1050px){ .privora-theme .pv-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .privora-theme .pv-workspace { grid-template-columns:1fr; } .privora-theme .pv-right-stack { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:760px){ .privora-theme .pv-shell { grid-template-columns:1fr; padding:12px; gap:16px; } .privora-theme .pv-sidebar { position:static; min-height:0; } .privora-theme .pv-sidebar.pv-mobile-collapsed { display:none; } .privora-theme .pv-nav-group { grid-template-columns:repeat(2,minmax(0,1fr)); } .privora-theme .pv-nav-label { grid-column:1/-1; } .privora-theme .pv-topbar { flex-wrap:wrap; gap:10px; } .privora-theme .pv-topbar .pv-search { order:3; flex-basis:100%; } .privora-theme .pv-right-stack { grid-template-columns:1fr; } .privora-theme .pv-title { font-size:25px; } }
+@media(max-width:420px){ .privora-theme .pv-metrics { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce){ .privora-theme *, .privora-theme *::before, .privora-theme *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }

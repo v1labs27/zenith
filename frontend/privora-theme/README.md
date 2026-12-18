@@ -1,0 +1,3 @@
+# PRIVORA frontend theme starter
+
+These files are presentation primitives, not a running Next.js application or API client. They contain no credentials, dataset, mock API or role logic. Import `theme.css` once from the actual root layout/global CSS entry, and wrap all screens including sign-in in an element with `className="privora-theme"`. Use or adapt `components.tsx` in the existing React app. Follow the binding design reference and specification in `design/privora-neobrutalism/`. Preserve existing app files and check framework compatibility before importing. The project must implement genuine data fetching and Clerk auth in Phase 11. Do not deploy the static visual preview as the application.

@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: privora-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AUTH_PROVIDER
+        value: clerk
+      - key: PRIVORA_HMAC_KEY
+        sync: false
+      - key: CLERK_ISSUER
+        sync: false
+      - key: CLERK_JWKS_URL
+        sync: false
+      - key: CLERK_AUTHORIZED_PARTIES
+        sync: false
+      - key: API_ALLOWED_ORIGINS
+        sync: false
+      - key: PRIVORA_PG_HOST
+        sync: false
+      - key: PRIVORA_PG_PORT
+        value: "5432"
+      - key: PRIVORA_PG_DATABASE
+        sync: false
+      - key: PRIVORA_PG_USER
+        sync: false
+      - key: PRIVORA_PG_PASSWORD
+        sync: false

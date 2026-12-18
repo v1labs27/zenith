@@ -1,0 +1,9 @@
+fastapi
+pydantic
+sqlalchemy
+sqlglot
+uvicorn
+pytest
+psycopg2-binary
+PyJWT[crypto]
+httpx

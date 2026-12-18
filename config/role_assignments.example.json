@@ -1,0 +1,16 @@
+{
+  "assignments": [
+    {
+      "subject": "user_example_support",
+      "role": "Support",
+      "authorized_databases": ["sqlite_saffron", "postgres_privora"],
+      "active": true
+    },
+    {
+      "subject": "user_example_analyst",
+      "role": "Analyst",
+      "authorized_databases": ["sqlite_saffron", "postgres_privora"],
+      "active": true
+    }
+  ]
+}

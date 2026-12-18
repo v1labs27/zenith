@@ -1,0 +1,113 @@
+{
+  "policy_version": "1.0.0",
+  "rules": [
+    {
+      "rule_id": "admin-pii-partial",
+      "role": "Admin",
+      "sensitivity_tag": "PII_HIGH",
+      "action": "PARTIAL",
+      "masking_params": {"strategy": "last4"},
+      "priority": 100
+    },
+    {
+      "rule_id": "admin-fin-allow",
+      "role": "Admin",
+      "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+      "action": "ALLOW",
+      "priority": 100
+    },
+    {
+      "rule_id": "admin-nonsens-allow",
+      "role": "Admin",
+      "sensitivity_tag": "NON_SENSITIVE_CANDIDATE",
+      "action": "ALLOW",
+      "priority": 100
+    },
+    {
+      "rule_id": "support-pii-partial",
+      "role": "Support",
+      "sensitivity_tag": "PII_HIGH",
+      "action": "PARTIAL",
+      "masking_params": {"strategy": "last4"},
+      "priority": 100
+    },
+    {
+      "rule_id": "support-ssn-redact",
+      "role": "Support",
+      "info_type": "SSN",
+      "action": "REDACT",
+      "priority": 200
+    },
+    {
+      "rule_id": "support-fin-partial",
+      "role": "Support",
+      "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+      "action": "PARTIAL",
+      "masking_params": {"strategy": "last4"},
+      "priority": 100
+    },
+    {
+      "rule_id": "support-nonsens-allow",
+      "role": "Support",
+      "sensitivity_tag": "NON_SENSITIVE_CANDIDATE",
+      "action": "ALLOW",
+      "priority": 100
+    },
+    {
+      "rule_id": "analyst-pii-redact",
+      "role": "Analyst",
+      "sensitivity_tag": "PII_HIGH",
+      "action": "REDACT",
+      "priority": 100
+    },
+    {
+      "rule_id": "analyst-card-hash",
+      "role": "Analyst",
+      "info_type": "CARD_NUMBER",
+      "action": "HASH",
+      "priority": 200
+    },
+    {
+      "rule_id": "analyst-acct-hash",
+      "role": "Analyst",
+      "info_type": "ACCOUNT_NUMBER",
+      "action": "HASH",
+      "priority": 200
+    },
+    {
+      "rule_id": "analyst-fin-redact",
+      "role": "Analyst",
+      "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+      "action": "REDACT",
+      "priority": 100
+    },
+    {
+      "rule_id": "analyst-nonsens-allow",
+      "role": "Analyst",
+      "sensitivity_tag": "NON_SENSITIVE_CANDIDATE",
+      "action": "ALLOW",
+      "priority": 100
+    },
+    {
+      "rule_id": "auditor-pii-redact",
+      "role": "Auditor",
+      "sensitivity_tag": "PII_HIGH",
+      "action": "REDACT",
+      "priority": 100
+    },
+    {
+      "rule_id": "auditor-fin-hash",
+      "role": "Auditor",
+      "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+      "action": "HASH",
+      "priority": 100
+    },
+    {
+      "rule_id": "auditor-nonsens-allow",
+      "role": "Auditor",
+      "sensitivity_tag": "NON_SENSITIVE_CANDIDATE",
+      "action": "ALLOW",
+      "priority": 100
+    }
+  ]
+}
